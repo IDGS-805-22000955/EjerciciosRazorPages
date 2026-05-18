@@ -1,0 +1,29 @@
+@page
+@model EjerciciosRazorPages.Pages.Binomio
+@{
+    ViewData["Title"] = "Teorema del Binomio";
+}
+
+<h2>Programa 3: Evaluar (ax+by)^n</h2>
+
+<form method="post" class="mt-4 row g-3">
+    <div class="col-md-2"><label>a:</label><input type="number" step="0.1" asp-for="A" class="form-control" required /></div>
+    <div class="col-md-2"><label>b:</label><input type="number" step="0.1" asp-for="B" class="form-control" required /></div>
+    <div class="col-md-2"><label>x:</label><input type="number" step="0.1" asp-for="X" class="form-control" required /></div>
+    <div class="col-md-2"><label>y:</label><input type="number" step="0.1" asp-for="Y" class="form-control" required /></div>
+    <div class="col-md-2"><label>n (entero):</label><input type="number" asp-for="N" class="form-control" min="0" required /></div>
+    <div class="col-12"><button type="submit" class="btn btn-primary">Evaluar</button></div>
+</form>
+
+@if (Model.ResultadoTotal.HasValue)
+{
+    <div class="mt-4 alert alert-warning">
+        <h4>Resultado Total: @Model.ResultadoTotal.Value</h4>
+        <ul>
+            @foreach (var t in Model.Terminos)
+            {
+                <li>@t</li>
+            }
+        </ul>
+    </div>
+}

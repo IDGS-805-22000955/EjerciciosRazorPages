@@ -1,0 +1,29 @@
+@page
+@model EjerciciosRazorPages.Pages.Arreglos
+@{
+    ViewData["Title"] = "Arreglos y Estadísticas";
+}
+
+<h2>Programa 4: Arreglo Aleatorio</h2>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <h5>Arreglo Original:</h5>
+        <p>@(string.Join(", ", Model.Numeros))</p>
+        
+        <h5>Arreglo Ordenado:</h5>
+        <p>@(string.Join(", ", Model.NumerosOrdenados))</p>
+    </div>
+    
+    <div class="col-md-6">
+        <ul class="list-group">
+            <li class="list-group-item"><strong>Suma:</strong> @Model.Suma</li>
+            <li class="list-group-item"><strong>Promedio:</strong> @Model.Promedio</li>
+            <li class="list-group-item">
+                <strong>Moda(s):</strong> 
+                @(Model.Modas.Any() ? string.Join(" y ", Model.Modas) : "Ninguna")
+            </li>
+            <li class="list-group-item"><strong>Mediana:</strong> @Model.Mediana</li>
+        </ul>
+    </div>
+</div>
